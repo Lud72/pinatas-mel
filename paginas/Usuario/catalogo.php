@@ -17,7 +17,7 @@ $categorias = obtenerCategorias($pdo);
     </div>
 
     <div class="text-center mb-5">
-        <h2 class="titulo-galeria">Galería de Piñatas</h2>
+        <h2 class="titulo-galeria">Catálogo de Piñatas</h2>
     </div>
 
     <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4">

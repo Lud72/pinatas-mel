@@ -28,16 +28,6 @@ if ($productoSlug !== '') {
 
 <div class="container my-5">
 
-    <div class="banner-categoria mb-4 container">
-        <img src="<?= BASE_URL ?>/imagenes/<?= htmlspecialchars($catActual['banner']) ?>"
-             alt="<?= htmlspecialchars($catActual['titulo']) ?>"
-             class="img-fluid w-100 banner-categoria-img"
-             loading="eager">
-        <div class="banner-categoria-overlay">
-            <h1 class="banner-categoria-titulo"><?= htmlspecialchars($catActual['titulo']) ?></h1>
-        </div>
-    </div>
-
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb mb-0">
             <li class="breadcrumb-item"><a href="<?= BASE_URL ?>/paginas/Usuario/catalogo.php">Catálogo</a></li>

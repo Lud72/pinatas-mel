@@ -1,6 +1,6 @@
 </main>
 
-<footer style="background-color: #D4005B;" class="text-white py-4 mt-5">
+<footer style="background-color: #D4005B;" class="text-white py-4 mt-auto">
     <div class="container">
         <div class="row align-items-center">
             <div class="col-md-6 mb-3 mb-md-0">

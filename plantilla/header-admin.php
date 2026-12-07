@@ -13,7 +13,7 @@ requiereLogin();
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>/estilos/styles.css">
 </head>
-<body class="bg-light">
+<body class="d-flex flex-column min-vh-100">
 
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top" style="background-color: #D4005B;">
     <div class="container-fluid px-4">
