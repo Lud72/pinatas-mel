@@ -152,13 +152,10 @@ $productosExistentes = obtenerProductos($pdo, (int)$categoria['id'], false);
 
 <div class="container my-5">
 
-    <div class="row seccion-1-banner mb-5 shadow-sm">
+    <div class="row seccion-1-banner mb-5 shadow-sm text-center">
         <div class="col-md-7 seccion-1-texto">
             <h1 class="fw-bold mb-2"><?= htmlspecialchars($catTitulo) ?></h1>
             <p class="fs-5 mb-0 text-white-50">Administra los productos de esta categoría. Agrega, edita o elimina los diseños disponibles.</p>
-        </div>
-        <div class="col-md-5 seccion-1-imagen">
-            <img src="<?= BASE_URL ?>/imagenes/hamburguesa.png" alt="Imagen de categoría">
         </div>
     </div>
 
