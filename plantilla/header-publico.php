@@ -23,41 +23,23 @@
             <span class="navbar-toggler-icon"></span>
         </button>
 
-        <div class="collapse navbar-collapse justify-content-end" id="navbarPublico">
-            <ul class="navbar-nav align-items-center">
+        <div class="collapse navbar-collapse justify-content-end text-center" id="navbarPublico">
+            <ul class="navbar-nav align-items-lg-center">
                 <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/index.php">Inicio</a></li>
                 <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/nosotros.php">Nosotros</a></li>
                 <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/contactos.php">Contáctanos</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/catalogo.php">Catálogo</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/personalizado.php">Personalización</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/distribuidor.php">Distribuidores</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/admin/login.php">Iniciar sesión</a></li>
 
-                <li class="nav-item dropdown d-none d-lg-block">
-                    <button class="btn btn-link text-white fs-3 p-0 ms-2" type="button"
-                            data-bs-toggle="dropdown" aria-expanded="false">
-                        <i class="bi bi-list"></i>
-                    </button>
-                    <ul class="dropdown-menu dropdown-menu-end">
-                        <li><a class="dropdown-item" href="<?= BASE_URL ?>/paginas/Usuario/catalogo.php">
-                            <i class="bi bi-grid me-2"></i>Catálogo</a></li>
-                        <li><a class="dropdown-item" href="<?= BASE_URL ?>/paginas/Usuario/personalizado.php">
-                            <i class="bi bi-palette me-2"></i>Personalización</a></li>
-                        <li><a class="dropdown-item" href="<?= BASE_URL ?>/paginas/Usuario/distribuidor.php">
-                            <i class="bi bi-truck me-2"></i>Distribuidores</a></li>
-                    </ul>
-                </li>
-
-                <li class="nav-item ms-3">
-                    <a class="nav-link text-white fs-4" href="<?= BASE_URL ?>/paginas/Usuario/Carrito.php">
+                <li class="nav-item ms-lg-3">
+                    <a class="nav-link text-white fs-4" href="<?= BASE_URL ?>/paginas/Usuario/carrito.php" aria-label="Ver carrito de compras">
                         <i class="bi bi-cart3"></i>
                     </a>
                 </li>
             </ul>
-
-            <ul class="navbar-nav d-lg-none mt-2">
-                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/catalogo.php">Catálogo</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/personalizado.php">Personalización</a></li>
-                <li class="nav-item"><a class="nav-link text-white" href="<?= BASE_URL ?>/paginas/Usuario/distribuidor.php">Distribuidores</a></li>
-            </ul>
         </div>
     </div>
 </nav>
-
 <main class="container-fluid p-0">

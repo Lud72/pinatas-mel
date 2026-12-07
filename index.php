@@ -25,25 +25,30 @@ include __DIR__ . '/plantilla/header-publico.php';
 
     <div class="row row-cols-1 row-cols-md-3 g-4 mb-4 text-center">
         <div class="col">
-            <img src="<?= BASE_URL ?>/imagenes/ceni.png" alt="Cenicienta"
+            <a href= "<?= BASE_URL ?>/paginas/Usuario/catalogo.php" class="text-decoration-none text-dark">
+                <img src="<?= BASE_URL ?>/imagenes/ceni.png" alt="Cenicienta"
                  class="img-fluid mb-2" style="max-height:200px; object-fit:contain;">
-            <p class="fw-semibold mb-0">Princesas</p>
+                <p class="fw-semibold mb-0">Princesas</p>
+            </a>
         </div>
         <div class="col">
-            <img src="<?= BASE_URL ?>/imagenes/super.png" alt="Superman"
-                 class="img-fluid mb-2" style="max-height:200px; object-fit:contain;">
-            <p class="fw-semibold mb-0">Superheroes</p>
+            <a href= "<?= BASE_URL ?>/paginas/Usuario/catalogo.php" class="text-decoration-none text-dark">
+                <img src="<?= BASE_URL ?>/imagenes/super.png" alt="Superman"
+                     class="img-fluid mb-2" style="max-height:200px; object-fit:contain;">
+                <p class="fw-semibold mb-0">Superheroes</p>
+            </a>
         </div>
         <div class="col">
-            <img src="<?= BASE_URL ?>/imagenes/dragon.png" alt="Dragón"
-                 class="img-fluid mb-2" style="max-height:200px; object-fit:contain;">
-            <p class="fw-semibold mb-0">Dinosaurios</p>
+            <a href= "<?= BASE_URL ?>/paginas/Usuario/catalogo.php" class="text-decoration-none text-dark">
+                <img src="<?= BASE_URL ?>/imagenes/dragon.png" alt="Dragón"
+                     class="img-fluid mb-2" style="max-height:200px; object-fit:contain;">
+                <p class="fw-semibold mb-0">Dinosaurios</p>
+            </a>
         </div>
     </div>
 
     <hr class="my-5" style="border:0;height:10px;background-color:#12b488;opacity:1;width:80%;margin-left:auto;margin-right:auto;">
 
-    <!-- INSPIRACIÓN -->
     <div class="text-center mb-5">
         <h2 class="fs-3 fw-bold">Inspiración piñatera</h2>
     </div>
