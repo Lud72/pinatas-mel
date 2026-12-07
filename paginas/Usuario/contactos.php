@@ -4,15 +4,12 @@ include __DIR__ . '/../../plantilla/header-publico.php';
 
 <div class="container my-5">
 
-    <!-- Fila superior: imágenes + cajas de info -->
     <div class="row text-center mb-5 g-4">
 
-        <!-- Stitch -->
         <div class="col-md-6 d-flex align-items-center justify-content-center">
             <img src="<?= BASE_URL ?>/imagenes/stich.png" alt="Stitch" class="img-fluid" style="max-height:200px;">
         </div>
 
-        <!-- Ubicación -->
         <div class="col-md-6 d-flex align-items-center justify-content-center">
             <div class="card border-0 rounded-4 p-4 w-100" style="border: 2px solid #8fb8a8 !important; max-width:280px; min-height:250px;">
                 <img src="<?= BASE_URL ?>/imagenes/ubicacion.png" alt="Ubicación"
@@ -26,7 +23,6 @@ include __DIR__ . '/../../plantilla/header-publico.php';
             </div>
         </div>
 
-        <!-- Teléfono -->
         <div class="col-md-6 d-flex align-items-center justify-content-center">
             <div class="card border-0 rounded-4 p-4 w-100" style="border: 2px solid #8fb8a8 !important; max-width:280px; min-height:250px;">
                 <img src="<?= BASE_URL ?>/imagenes/whatsapp.png" alt="Teléfono"
@@ -38,19 +34,16 @@ include __DIR__ . '/../../plantilla/header-publico.php';
             </div>
         </div>
 
-        <!-- Alicia -->
         <div class="col-md-6 d-flex align-items-center justify-content-center">
             <img src="<?= BASE_URL ?>/imagenes/alicia.png" alt="Alicia" class="img-fluid" style="max-height:200px;">
         </div>
     </div>
 
-    <!-- Horario -->
     <div class="text-center mb-5 p-3 rounded-3" style="background-color:#d8b06a;">
         <h4 class="m-0 fw-bold">Horario de atención</h4>
         <p class="m-0">Lunes a Sábado de 9:00 a.m. a 6:00 p.m.</p>
     </div>
 
-    <!-- Formulario -->
     <div class="row justify-content-center">
         <div class="col-md-6">
             <div class="card border-0 rounded-4 p-4" style="border: 3px solid #8fb8a8 !important;">

@@ -1,12 +1,5 @@
 <?php
-/**
- * Consultas para la sección de Reportes (ventas).
- */
 
-/**
- * Devuelve las líneas de venta (producto x pedido) de pedidos pagados o entregados.
- * Opcionalmente filtra por rango de fechas (YYYY-MM-DD).
- */
 function obtenerReporteVentas(PDO $pdo, ?string $desde = null, ?string $hasta = null): array
 {
     $sql = "
@@ -43,9 +36,6 @@ function obtenerReporteVentas(PDO $pdo, ?string $desde = null, ?string $hasta = 
     return $stmt->fetchAll();
 }
 
-/**
- * Suma total de ventas (misma condición que el reporte).
- */
 function totalVentas(PDO $pdo, ?string $desde = null, ?string $hasta = null): float
 {
     $sql = "

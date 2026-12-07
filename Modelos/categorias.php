@@ -1,8 +1,4 @@
 <?php
-/**
- * Consultas relacionadas con categorías.
- * TODO: si en algún momento se necesita filtrar por "activa", ya lo hace.
- */
 
 function obtenerCategorias(PDO $pdo, bool $soloActivas = true): array
 {
@@ -66,10 +62,6 @@ function eliminarCategoria(PDO $pdo, int $id): void
     $stmt->execute(['id' => $id]);
 }
 
-/**
- * Cuenta productos por categoría (una sola query, eficiente).
- * Devuelve [categoria_id => total].
- */
 function contarProductosPorCategoria(PDO $pdo): array
 {
     $stmt = $pdo->query("

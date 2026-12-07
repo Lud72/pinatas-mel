@@ -1,18 +1,5 @@
 <?php
-/**
- * Helpers para manejar el carrito en $_SESSION.
- * El carrito NO persiste en BD hasta que se paga.
- *
- * Estructura de $_SESSION['carrito']:
- *   [
- *     'hamburguesa' => 2,   // slug => cantidad
- *     'fresa'       => 1,
- *   ]
- */
 
-/**
- * Inicia el carrito si no existe.
- */
 function carritoIniciar(): void
 {
     if (!isset($_SESSION['carrito']) || !is_array($_SESSION['carrito'])) {
@@ -20,9 +7,6 @@ function carritoIniciar(): void
     }
 }
 
-/**
- * Agrega una unidad de un producto (o incrementa cantidad).
- */
 function carritoAgregar(string $slug, int $cantidad = 1): void
 {
     carritoIniciar();
@@ -35,38 +19,23 @@ function carritoAgregar(string $slug, int $cantidad = 1): void
     }
 }
 
-/**
- * Elimina un producto del carrito.
- */
 function carritoEliminar(string $slug): void
 {
     carritoIniciar();
     unset($_SESSION['carrito'][$slug]);
 }
 
-/**
- * Vacía el carrito.
- */
 function carritoVaciar(): void
 {
     $_SESSION['carrito'] = [];
 }
 
-/**
- * Devuelve las cantidades (slug => cantidad).
- */
 function carritoObtener(): array
 {
     carritoIniciar();
     return $_SESSION['carrito'];
 }
 
-/**
- * Devuelve el carrito "resuelto": combina la sesión con datos de la BD.
- * Resultado: [
- *   ['slug','nombre','imagen','precio','cantidad','subtotal'], ...
- * ]
- */
 function carritoDetallado(PDO $pdo): array
 {
     $carrito = carritoObtener();
@@ -74,7 +43,6 @@ function carritoDetallado(PDO $pdo): array
         return [];
     }
 
-    // Cargar productos de la BD por slugs
     $slugs = array_keys($carrito);
     $placeholders = implode(',', array_fill(0, count($slugs), '?'));
 
@@ -103,9 +71,6 @@ function carritoDetallado(PDO $pdo): array
     return $resultado;
 }
 
-/**
- * Total del carrito.
- */
 function carritoTotal(PDO $pdo): float
 {
     $total = 0.0;

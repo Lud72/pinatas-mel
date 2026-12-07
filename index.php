@@ -4,7 +4,6 @@ include __DIR__ . '/plantilla/header-publico.php';
 
 <div class="container my-4">
 
-    <!-- HERO -->
     <div class="row g-3 mb-5" style="min-height: 500px;">
         <div class="col-lg-8 d-flex">
             <img src="<?= BASE_URL ?>/imagenes/fiesta.png" alt="Fiesta"
@@ -18,7 +17,6 @@ include __DIR__ . '/plantilla/header-publico.php';
         </div>
     </div>
 
-    <!-- FAVORITOS -->
     <div class="text-center mb-5 p-3 rounded-3" style="background-color:#EDB74B;">
         <h2 class="fs-3 fw-bold m-0">Los favoritos de la fiesta</h2>
     </div>

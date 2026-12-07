@@ -4,7 +4,6 @@ include __DIR__ . '/../../plantilla/header-admin.php';
 require_once __DIR__ . '/../../conexion.php';
 require_once __DIR__ . '/../../modelos/reportes.php';
 
-// Sin filtro de fechas por ahora (Fase 5.7 puede agregar date picker)
 $ventas = obtenerReporteVentas($pdo);
 $total  = totalVentas($pdo);
 ?>

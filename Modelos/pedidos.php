@@ -1,7 +1,4 @@
 <?php
-/**
- * Consultas relacionadas con pedidos.
- */
 
 function obtenerPedidos(PDO $pdo, ?string $estado = null): array
 {

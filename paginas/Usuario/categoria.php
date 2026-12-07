@@ -8,17 +8,14 @@ require_once __DIR__ . '/../../modelos/productos.php';
 $tipo         = $_GET['tipo'] ?? '';
 $productoSlug = $_GET['producto'] ?? '';
 
-// Validar que la categoría exista
 $catActual = obtenerCategoriaPorSlug($pdo, $tipo);
 if ($catActual === null) {
     header('Location: catalogo.php');
     exit;
 }
 
-// Productos de esta categoría
 $productosFiltros = obtenerProductos($pdo, (int)$catActual['id']);
 
-// Producto seleccionado (si hay uno en la URL)
 $productoSel = null;
 if ($productoSlug !== '') {
     $temp = obtenerProductoPorSlug($pdo, $productoSlug);

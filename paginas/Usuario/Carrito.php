@@ -5,9 +5,6 @@ require_once __DIR__ . '/../../conexion.php';
 require_once __DIR__ . '/../../modelos/carrito.php';
 require_once __DIR__ . '/../../modelos/productos.php';
 
-// ----- 1. Procesar acciones sobre el carrito -----
-
-// Agregar producto
 if (isset($_GET['add'])) {
     $slug = trim($_GET['add']);
     if ($slug !== '' && obtenerProductoPorSlug($pdo, $slug) !== null) {
@@ -17,14 +14,12 @@ if (isset($_GET['add'])) {
     exit;
 }
 
-// Eliminar producto
 if (isset($_GET['remove'])) {
     carritoEliminar(trim($_GET['remove']));
     header('Location: Carrito.php');
     exit;
 }
 
-// Cambiar cantidad (POST desde la misma página)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['accion'] === 'actualizar') {
     $slug     = $_POST['slug'] ?? '';
     $cantidad = max(0, (int)($_POST['cantidad'] ?? 0));
@@ -39,12 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['accion']) && $_POST['
     exit;
 }
 
-// ----- 2. Datos del carrito -----
-
 $items = carritoDetallado($pdo);
 $total = array_sum(array_column($items, 'subtotal'));
-
-// ----- 3. Procesar checkout (POST del formulario de pago) -----
 
 $pago_exitoso = false;
 $folioPedido  = '';
@@ -58,12 +49,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'pagar
     $tarjeta   = trim($_POST['num-tarjeta'] ?? '');
     $cvv       = trim($_POST['cvv'] ?? '');
 
-    if ($nombre    === '') $errores[] = 'El nombre del cliente es obligatorio.';
+    if ($nombre=== '') $errores[] = 'El nombre del cliente es obligatorio.';
     if ($direccion === '') $errores[] = 'La dirección es obligatoria.';
-    if ($telefono  === '') $errores[] = 'El teléfono es obligatorio.';
-    if ($titular   === '') $errores[] = 'El nombre del titular es obligatorio.';
-    if ($tarjeta   === '') $errores[] = 'El número de tarjeta es obligatorio.';
-    if ($cvv       === '') $errores[] = 'El código de seguridad es obligatorio.';
+    if ($telefono === '') $errores[] = 'El teléfono es obligatorio.';
+    if ($titular === '') $errores[] = 'El nombre del titular es obligatorio.';
+    if ($tarjeta === '') $errores[] = 'El número de tarjeta es obligatorio.';
+    if ($cvv === '') $errores[] = 'El código de seguridad es obligatorio.';
 
     if (empty($items)) {
         $errores[] = 'El carrito está vacío.';
@@ -72,11 +63,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'pagar
     if (empty($errores)) {
         try {
             $pdo->beginTransaction();
-
-            // Generar folio: PM-YYYYMMDD-XXXX (4 dígitos aleatorios)
             $folio = 'PM-' . date('Ymd') . '-' . strtoupper(substr(bin2hex(random_bytes(2)), 0, 4));
 
-            // Insertar pedido
             $stmt = $pdo->prepare("
                 INSERT INTO pedidos
                     (folio, cliente_nombre, cliente_telefono, cliente_direccion, total, estado)
@@ -99,16 +87,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'pagar
             ");
             foreach ($items as $item) {
                 $stmtItem->execute([
-                    'pedido_id'       => $pedidoId,
-                    'producto_id'     => $item['id'],
-                    'cantidad'        => $item['cantidad'],
+                    'pedido_id' => $pedidoId,
+                    'producto_id' => $item['id'],
+                    'cantidad' => $item['cantidad'],
                     'precio_unitario' => $item['precio'],
                 ]);
             }
 
             $pdo->commit();
 
-            // Vaciar carrito
             carritoVaciar();
 
             $pago_exitoso = true;
@@ -116,13 +103,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['accion'] ?? '') === 'pagar
         } catch (PDOException $e) {
             $pdo->rollBack();
             $errores[] = 'Error al procesar el pedido. Intenta de nuevo.';
-            // En desarrollo puedes descomentar para ver el error real:
-            // $errores[] = $e->getMessage();
         }
     }
 }
 
-// Recargar items (por si el pago vació el carrito)
 $items = carritoDetallado($pdo);
 $total = array_sum(array_column($items, 'subtotal'));
 
@@ -131,12 +115,10 @@ include __DIR__ . '/../../plantilla/header-publico.php';
 
 <div class="container my-5" style="max-width: 850px;">
 
-    <!-- Título -->
     <div class="text-center mb-4 p-3 rounded-3" style="background-color: #EDB74B;">
         <h1 class="fs-3 fw-bold mb-0">Mis Compras</h1>
     </div>
 
-    <!-- Éxito -->
     <?php if ($pago_exitoso): ?>
         <div class="alert alert-success text-center rounded-4 p-4">
             <h4 class="fw-bold mb-2">¡Pago Exitoso!</h4>
@@ -145,7 +127,6 @@ include __DIR__ . '/../../plantilla/header-publico.php';
         </div>
     <?php endif; ?>
 
-    <!-- Errores -->
     <?php if (!empty($errores)): ?>
         <div class="alert alert-danger">
             <ul class="mb-0">
@@ -156,7 +137,6 @@ include __DIR__ . '/../../plantilla/header-publico.php';
         </div>
     <?php endif; ?>
 
-    <!-- Carrito vacío -->
     <?php if (empty($items) && !$pago_exitoso): ?>
         <div class="card border-0 rounded-4 p-5 text-center" style="border: 4px solid #EDB74B !important;">
             <p class="fs-5 text-muted mb-3">Tu carrito está vacío.</p>
@@ -168,7 +148,6 @@ include __DIR__ . '/../../plantilla/header-publico.php';
 
     <?php elseif (!empty($items)): ?>
 
-        <!-- Lista de items -->
         <div class="card border-0 rounded-4 p-4 mb-4" style="border: 4px solid #EDB74B !important;">
             <?php foreach ($items as $item): ?>
                 <div class="d-flex justify-content-between align-items-center border rounded-3 p-3 mb-3">

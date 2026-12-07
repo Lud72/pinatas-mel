@@ -1,7 +1,4 @@
 <?php
-/**
- * Consultas para pedidos personalizados.
- */
 
 function crearPedidoPersonalizado(PDO $pdo, array $datos): int
 {

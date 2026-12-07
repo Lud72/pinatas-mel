@@ -1,7 +1,4 @@
 <?php
-/**
- * Consultas relacionadas con productos.
- */
 
 function obtenerProductos(PDO $pdo, ?int $categoriaId = null, bool $soloActivos = true): array
 {
@@ -52,17 +49,17 @@ function crearProducto(PDO $pdo, array $datos): int
              :capacidad, :rendimiento, :estructura, :decoracion, :activo)
     ");
     $stmt->execute([
-        'categoria_id'      => $datos['categoria_id'],
-        'slug'              => $datos['slug'],
-        'nombre'            => $datos['nombre'],
-        'imagen'            => $datos['imagen'],
-        'precio'            => $datos['precio'],
+        'categoria_id' => $datos['categoria_id'],
+        'slug'=> $datos['slug'],
+        'nombre'=> $datos['nombre'],
+        'imagen'=> $datos['imagen'],
+        'precio'=> $datos['precio'],
         'descripcion_corta' => $datos['descripcion_corta'] ?? null,
-        'capacidad'         => $datos['capacidad'] ?? null,
-        'rendimiento'       => $datos['rendimiento'] ?? null,
-        'estructura'        => $datos['estructura'] ?? null,
-        'decoracion'        => $datos['decoracion'] ?? null,
-        'activo'            => $datos['activo'] ?? 1,
+        'capacidad'=> $datos['capacidad'] ?? null,
+        'rendimiento' => $datos['rendimiento'] ?? null,
+        'estructura' => $datos['estructura'] ?? null,
+        'decoracion' => $datos['decoracion'] ?? null,
+        'activo' => $datos['activo'] ?? 1,
     ]);
     return (int)$pdo->lastInsertId();
 }
@@ -71,28 +68,28 @@ function actualizarProducto(PDO $pdo, int $id, array $datos): void
 {
     $stmt = $pdo->prepare("
         UPDATE productos
-        SET nombre            = :nombre,
-            imagen            = :imagen,
-            precio            = :precio,
+        SET nombre = :nombre,
+            imagen = :imagen,
+            precio = :precio,
             descripcion_corta = :descripcion_corta,
-            capacidad         = :capacidad,
-            rendimiento       = :rendimiento,
-            estructura        = :estructura,
-            decoracion        = :decoracion,
-            activo            = :activo
+            capacidad = :capacidad,
+            rendimiento = :rendimiento,
+            estructura = :estructura,
+            decoracion= :decoracion,
+            activo = :activo
         WHERE id = :id
     ");
     $stmt->execute([
-        'nombre'            => $datos['nombre'],
-        'imagen'            => $datos['imagen'],
-        'precio'            => $datos['precio'],
-        'descripcion_corta' => $datos['descripcion_corta'] ?? null,
-        'capacidad'         => $datos['capacidad'] ?? null,
-        'rendimiento'       => $datos['rendimiento'] ?? null,
-        'estructura'        => $datos['estructura'] ?? null,
-        'decoracion'        => $datos['decoracion'] ?? null,
-        'activo'            => $datos['activo'] ?? 1,
-        'id'                => $id,
+        'nombre'=> $datos['nombre'],
+        'imagen' => $datos['imagen'],
+        'precio'=> $datos['precio'],
+        'descripcion_corta'=> $datos['descripcion_corta'] ?? null,
+        'capacidad' => $datos['capacidad'] ?? null,
+        'rendimiento' => $datos['rendimiento'] ?? null,
+        'estructura'=> $datos['estructura'] ?? null,
+        'decoracion'=> $datos['decoracion'] ?? null,
+        'activo'=> $datos['activo'] ?? 1,
+        'id'=> $id,
     ]);
 }
 
